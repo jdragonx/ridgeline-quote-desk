@@ -82,15 +82,21 @@ flowchart TD
   H --> S[Send to customer]
   H -- corrections --> L[("Labels + cross_reference updates")]
   L -.-> M
+  B -. "trace: spans, tokens, latency, cost" .-> O
+  M -. "trace: method, confidence, flags" .-> O
+  D -. "scores: review flag" .-> O
+  H -. "scores: reviewer overrides" .-> O
+  O[("Langfuse: traces, scores, datasets")] --> W["Dashboards + alerts"]
+  O -. "corrected traces become eval dataset" .-> L
   classDef built fill:#d4edda,stroke:#2e7d32,color:#000
   classDef planned fill:#fff3cd,stroke:#b58900,stroke-dasharray: 4 3,color:#000
   class A,B,M,D,P,Q built
-  class V,E,H,S,L planned
+  class V,E,H,S,L,O,W planned
 ```
 Legend: green = built in this repo; yellow dashed = production only. Today the review queue is the `needs_review` flag on the API response.
 
 - **Extraction failure / new format**: errors become a single `needs_review` line flagged `extraction_failed` with the reason in `note`; the pipeline never crashes or guesses. New formats go to review; once handled, add them to the labeled set and a parser fixture.
-- **Monitoring and alerts**: track % lines sent to review, share per `match_method`, mean confidence, extraction failure rate, reviewer override rate on auto-approved lines, API errors/latency. Alert if override rate on auto-approved lines > 2%, review share moves > 15 points week over week, or failures > 5%.
+- **Monitoring and alerts** (observability layer: Langfuse, planned, not integrated in this repo; hosted in the US or self-hosted, since traces contain RFQ text): one trace per RFQ with a span per stage (extract, match, review decision), model calls logged as generations (tokens, latency, cost), and per-line scores (confidence, `needs_review`, reviewer override) so dashboards and alerts read from one place. Track % lines sent to review, share per `match_method`, mean confidence, extraction failure rate, reviewer override rate on auto-approved lines, API errors/latency. Alert if override rate on auto-approved lines > 2%, review share moves > 15 points week over week, or failures > 5%.
 - **Cost and latency per RFQ** (measured locally, estimates): email (LLM extraction) 4.6-6.5 s through `POST /rfq`; PDF, XLSX and photo stub under 0.05 s (deterministic parse, no model call). An email uses about 730-870 input and 200-350 output tokens, roughly $0.0007 per RFQ at approx. list price of gpt-4.1-mini at time of writing ($0.40 / $1.60 per M tokens, unverified offline). Matching costs nothing.
 - **Feedback loop**: reviewer corrections become labels, and confirmed pairings are added to `cross_reference` after sign-off; corrections also drive threshold re-tuning.
 - **With two more weeks**: ERP pricing/stock and order history (resolves "same as last order"), real vision pipeline for photos, review UI with one-click corrections, larger labeled set with per-customer thresholds, optional LLM rerank of close description matches, CI regression runs.
