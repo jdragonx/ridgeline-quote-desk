@@ -20,9 +20,10 @@ def read_text(path: str) -> str:
     return p.read_text(errors="replace")
 
 
-def read_sheet(path: str) -> list[list]:
-    ws = openpyxl.load_workbook(path, data_only=True).worksheets[0]
-    return [list(r) for r in ws.iter_rows(values_only=True)]
+def read_sheets(path: str) -> list[list[list]]:
+    """All worksheets, each as a list of rows."""
+    wb = openpyxl.load_workbook(path, data_only=True)
+    return [[list(r) for r in ws.iter_rows(values_only=True)] for ws in wb.worksheets]
 
 
 def find_customer_id(text: str, customers_csv: str = "data/customers.csv") -> str | None:
