@@ -233,3 +233,15 @@
 - user_prompt: "[from FDE orchestrator] Round 3 EXTRACTION: LLM fallback for PDF/XLSX when deterministic parse fails, needs_ocr, llm_fallback flag, perturbed-variant checks, pytest tests."
 - assistant_response_summary: "extract.py: _fallback_reason/_resolve (deterministic first, LLM on no header/zero rows/unparsed multi-cell rows/fewer rows than detected/suspicious row; keep deterministic if LLM fails), xlsx all-sheet text dump, needs_ocr for scanned PDFs, empty workbook failure, extra header synonyms, 'same as above' not resolved. schema.INFO_FLAGS += llm_fallback. Added tests/test_extract_fallback.py (LLM monkeypatched). Variants tested in scratchpad."
 - files_affected: "ridgeline/extract.py, ridgeline/schema.py, tests/test_extract_fallback.py (worktree extraction)"
+
+---
+- timestamp: "2026-12-04T04:40:00Z"
+- user_prompt: "[cross-session message from FDE worker 1] Round 3 EXTRACTION done"
+- assistant_response_summary: "Merged worker/extraction round 3: PDF/XLSX deterministic-first with _resolve() LLM fallback (triggers: no header, zero rows, multi-cell unparsed row, parsed<detected, row without qty/pn+desc), llm_fallback info flag, needs_ocr for scanned PDFs, header synonyms. pytest 46 pass; regenerated outputs; sample files do not use fallback. Remaining risk: silent mis-map when a header still maps oddly."
+- files_affected: "ridgeline/extract.py, ridgeline/schema.py, tests/test_extract_fallback.py, outputs/*.json, evaluation/results.json, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T04:50:00Z"
+- user_prompt: "after launch we would need an observation layer to monitor the pipeline, let's put that into the mermaid diagram, assume it's langfuse"
+- assistant_response_summary: "Edited README Production: added Langfuse node (traces, scores, datasets) with dotted edges from extract, match, threshold decision and human approval, plus dashboards/alerts node and a corrected-traces->labels edge; marked as planned (yellow). Updated Monitoring bullet (trace per RFQ, generations with tokens/latency/cost, per-line scores, US-hosted or self-hosted because traces hold RFQ text). Committed on integration."
+- files_affected: "README.md, .chat-history/log.md"

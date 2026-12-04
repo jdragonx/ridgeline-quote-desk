@@ -14,7 +14,7 @@
       "flags": [
         "unit_inferred"
       ],
-      "note": "Motor quantity and power changed from 3HP to 5HP per Rick; description score 0.82, margin 0.16"
+      "note": "Quantity and HP changed from 3HP to 5HP per Rick; description score 0.82, margin 0.16"
     },
     {
       "line": 2,
@@ -28,7 +28,7 @@
       "flags": [
         "unit_inferred"
       ],
-      "note": "Gasket quantity increased from 20 to 40 per Rick; description score 0.65, margin 0.21"
+      "note": "Quantity changed from 20 to 40 per Rick; description score 0.65, margin 0.21"
     },
     {
       "line": 3,
@@ -42,7 +42,7 @@
       "flags": [
         "no_match"
       ],
-      "note": "Grease quantity unchanged; no catalog description matched"
+      "note": "Quantity unchanged per Rick; no catalog description matched"
     }
   ]
 }
