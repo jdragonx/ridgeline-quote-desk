@@ -245,3 +245,15 @@
 - user_prompt: "after launch we would need an observation layer to monitor the pipeline, let's put that into the mermaid diagram, assume it's langfuse"
 - assistant_response_summary: "Edited README Production: added Langfuse node (traces, scores, datasets) with dotted edges from extract, match, threshold decision and human approval, plus dashboards/alerts node and a corrected-traces->labels edge; marked as planned (yellow). Updated Monitoring bullet (trace per RFQ, generations with tokens/latency/cost, per-line scores, US-hosted or self-hosted because traces hold RFQ text). Committed on integration."
 - files_affected: "README.md, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T05:05:00Z"
+- user_prompt: "let's go to part 5, let's show how it works"
+- assistant_response_summary: "Part 5 demo: deleted and regenerated outputs via run.py on all 6 RFQs (30 lines, 9 auto-approved, 21 to review; rfq_04 stub), printed per-line table, ran evaluate.py (extraction 0.895, precision 0.875, recall 0.824, auto precision 1.0), check_submission (only clean-tree FAIL before commit), live API check (GET /health, POST /rfq on rfq_06), pytest. Committed regenerated outputs."
+- files_affected: "outputs/*.json, evaluation/results.json, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T05:10:00Z"
+- user_prompt: "push it"
+- assistant_response_summary: "Committed log, ran check_submission (0 FAIL, secrets PASS), fast-forwarded main to integration and pushed main to origin."
+- files_affected: ".chat-history/log.md"
