@@ -67,7 +67,7 @@ Quantity accuracy is 100%; extraction_accuracy is lower because unit is `null` o
 Provider/region: OpenAI, US data-residency endpoint only; photos go to a vision-capable model (rfq_04 is a marked stub in this submission). The model never generates prices or stock: those come from the ERP/pricing systems. A human approves every quote; nothing is sent to customers automatically.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["POST /rfq (FastAPI)"] --> B[Extract lines]
   B -- "photo: stub today" --> V["Vision model (production)"]
   V --> M

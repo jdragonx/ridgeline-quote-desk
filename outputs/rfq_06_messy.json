@@ -7,15 +7,14 @@
       "as_written": "bolts 3/8 x 1 1/2 gr5 - 300 (we usually get boxes)",
       "quantity": 300.0,
       "unit": null,
-      "ridgeline_part_number": null,
-      "match_method": null,
-      "confidence": 0.0,
+      "ridgeline_part_number": "RL142504",
+      "match_method": "description",
+      "confidence": 0.6,
       "needs_review": true,
       "flags": [
-        "unit_unclear",
-        "no_match"
+        "unit_unclear"
       ],
-      "note": "Unit unclear despite mention of boxes; quantity 300 as stated.; no catalog description matched"
+      "note": "Unit unclear despite mention of usual boxes; description score 0.67, margin 0.13"
     },
     {
       "line": 2,
@@ -31,7 +30,7 @@
         "ambiguous",
         "unit_mismatch"
       ],
-      "note": "description score 0.69, margin 0.00; runner-up RL153354; RFQ unit BX vs catalog PR"
+      "note": "description score 0.82, margin 0.00; runner-up RL153354; RFQ unit BX vs catalog PR"
     },
     {
       "line": 3,
@@ -45,19 +44,21 @@
       "flags": [
         "no_match"
       ],
-      "note": "Prefers equivalent if available.; no catalog description matched"
+      "note": "Prefers equivalent if available; no catalog description matched"
     },
     {
       "line": 4,
       "as_written": "6205 bearings sealed qty 24",
       "quantity": 24.0,
-      "unit": null,
+      "unit": "EA",
       "ridgeline_part_number": "RL104165",
       "match_method": "description",
       "confidence": 0.76,
       "needs_review": true,
-      "flags": [],
-      "note": "description score 0.84, margin 0.24"
+      "flags": [
+        "unit_inferred"
+      ],
+      "note": "description score 0.84, margin 0.17"
     },
     {
       "line": 5,
@@ -83,7 +84,7 @@
       "confidence": 0.84,
       "needs_review": true,
       "flags": [],
-      "note": "description score 0.93, margin 0.51"
+      "note": "description score 0.93, margin 0.55"
     }
   ]
 }

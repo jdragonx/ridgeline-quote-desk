@@ -1,6 +1,6 @@
 {
   "threshold": 0.8,
-  "extraction_accuracy": 0.8421,
+  "extraction_accuracy": 0.8947,
   "match_precision": 0.875,
   "match_recall": 0.8235,
   "additional_metrics": {
@@ -8,7 +8,7 @@
     "auto_approved_recall": 0.5294,
     "pct_sent_to_review": 0.5263,
     "quantity_accuracy": 1.0,
-    "unit_accuracy": 0.8421,
+    "unit_accuracy": 0.8947,
     "lines_missing_from_output": 0,
     "flag_recall": 1.0,
     "needs_review_recall_on_flagged": 1.0,
@@ -26,7 +26,7 @@
     },
     "per_rfq": {
       "rfq_01_email": {
-        "extraction_accuracy": 0.6,
+        "extraction_accuracy": 0.8,
         "match_precision": 0.8,
         "match_recall": 1.0,
         "auto_precision": 1.0,
@@ -86,10 +86,10 @@
       },
       {
         "threshold": 0.55,
-        "auto_precision": 0.9286,
-        "auto_recall": 0.7647,
-        "automation_rate": 0.7368,
-        "pct_sent_to_review": 0.2632
+        "auto_precision": 0.9333,
+        "auto_recall": 0.8235,
+        "automation_rate": 0.7895,
+        "pct_sent_to_review": 0.2105
       },
       {
         "threshold": 0.6,

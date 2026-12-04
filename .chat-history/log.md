@@ -161,3 +161,51 @@
 - user_prompt: "[from FDE orchestrator] Round 2 EXTRACTION fixes: unparsed_row flags, all sheets, single-field header mapping, LLM timeout/retries, no assumed units, rfq_06 stability."
 - assistant_response_summary: "Reset worktree to integration. ingest.read_sheets (all sheets). extract.py: PDF region parse with unparsed_row + LLM fallback when rows < numbered lines; XLSX per-sheet with unparsed_row; _map_header longest-pattern single mapping; OpenAI timeout=30/max_retries=2; _postcheck demotes unstated/hinted units (unit_unclear), bare 1-4 digit size numbers and whitespace part numbers. 5-6 runs of each email stable. run.py ok."
 - files_affected: "ridgeline/extract.py, ridgeline/ingest.py (worktree extraction)"
+
+---
+- timestamp: "2026-12-04T03:05:00Z"
+- user_prompt: "[cross-session message from FDE worker 1] Round 2 EXTRACTION done"
+- assistant_response_summary: "Merged worker/extraction round 2 (no silent row drops, all xlsx sheets, one-field-per-column header map, LLM timeout/retries, unit only when stated + unit_unclear postcheck, numeric-size demotion). pytest 21 pass; re-ran run.py and evaluate.py: extraction 0.842 (was 0.895 because units now null on bare counts), precision 0.875, recall 0.82, review 53% at 0.8. Committed regenerated outputs/results on integration (not pushed)."
+- files_affected: "outputs/*.json, evaluation/results.json, ridgeline/extract.py, ridgeline/ingest.py, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T03:12:00Z"
+- user_prompt: "ok how does the fastapi fit into the whole process described by the diagram?"
+- assistant_response_summary: "Explained mapping: FastAPI (POST /rfq, /rfq/text) = intake A; process_file runs extract (B), match (C), build_output needs_review (D); response JSON carries needs_review/flags in place of review queue (E/F). Not built: ERP pricing (G), human approval (H), send (I), corrections loop (J); API is stateless. Offered to redraw diagram marking built vs production."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T03:25:00Z"
+- user_prompt: "yes, redraw it and fill in the README, use a worker for that, because I want to think with you if we can get a better accuracy"
+- assistant_response_summary: "Delegated README (How to Run, Approach, Evaluation numbers, Production) and Mermaid redraw (POST /rfq entry, built vs production nodes, no llm, extraction-failure path, measured cost/latency) to FDE worker 3 via SendMessage. Meanwhile read evaluation/results.json aggregates: per-RFQ extraction rfq_01 0.6/rfq_02 1.0/rfq_03 0.875; match precision by method xref 0.91 (n=11), description 0.75 (n=4); recall rfq_02 0.67. Proposed accuracy ideas (inherit catalog unit when unstated, abbreviation expansion in description match, xref-vs-description cross-check, weighted tokens); no answer_key read by pipeline."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T12:30:00-05:00"
+- user_prompt: "(orchestrator message) Round 3 README + DIAGRAM: reset to integration, fill How to Run/Approach, real Evaluation numbers, redraw Production Mermaid with built/planned classes, measure latency/cost; commit; report."
+- assistant_response_summary: "Reran evaluate.py (extraction 0.842, precision 0.875, recall 0.824, auto precision 1.0, review 52.6%). Measured POST /rfq latency via local uvicorn (email 4.6-6.5s, pdf/xlsx/png <0.05s) and token usage (~730-870 in / 200-350 out, ~$0.0007). Rewrote README sections and Mermaid diagram. mermaid-cli via npx was blocked by the permission classifier so syntax was reviewed manually."
+- files_affected: "README.md (in worktree evalprod), .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T03:35:00Z"
+- user_prompt: "ok let's try that with a worker, while that goes let's start thinking about the questions on part 4"
+- assistant_response_summary: "Assigned FDE worker 2 (via SendMessage) the accuracy round: unit inheritance from matched catalog unit with unit_inferred info flag, IDF/abbreviation-aware description matcher, xref-vs-description cross-check (description_disagrees), replacement suggestion note for discontinued parts, tests, single before/after evaluate run; no answer_key tuning. Then discussed Part 4 questions."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T03:45:00Z"
+- user_prompt: "[cross-session message from FDE worker 3] README round 3 done: worker/evalprod fe0731d"
+- assistant_response_summary: "Merged worker/evalprod README (How to Run, Approach, Evaluation numbers, redrawn Production diagram with built vs planned nodes; measured latency email 4.6-6.5s, PDF/XLSX <0.05s; ~0.0007 USD/RFQ estimate). Mermaid not CLI-verified (npx blocked)."
+- files_affected: "README.md, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T03:55:00Z"
+- user_prompt: "(ongoing) start thinking about the questions on part 4"
+- assistant_response_summary: "Showed merged README Production (diagram built vs planned, check_submission 0 FAIL). Outlined Part 4 answers: extraction failure/new format (extraction_failed line, unparsed_row, fallback, fixtures), monitoring (override rate on auto-approved, review share, failure rate; thresholds are proposals), cost/latency (email 4.6-6.5s, ~0.0007 USD; PDF/XLSX <0.05s; specialist time is the real cost), corrections loop (xref sheet, labels, recalibration, second approval), two weeks (ERP, vision, review UI, labeled set, calibration). Asked for decisions on framing."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T01:10:00Z"
+- user_prompt: "[from FDE orchestrator] Round 3 MATCHING ACCURACY: unit inheritance (unit_inferred), IDF/abbreviation description matcher, xref description cross-check (description_disagrees), discontinued replacement note, tests, run pytest/run.py/evaluate once."
+- assistant_response_summary: "Reset worktree to integration. match.py: ABBREV/_prep tokenizer, IDF-weighted _by_description, _desc_disagrees xref cross-check (-0.2, flag description_disagrees), catalog_unit(), replacement note. pipeline.py: unit inference + _is_bare_count drops unit_unclear for bare counts. schema.py: unit_inferred in INFO_FLAGS. Added tests in tests/test_match.py and test_pipeline.py (32 pass). Evaluate: extraction 0.8421->0.8947, precision/recall unchanged; reverted regenerated outputs; committed."
+- files_affected: "ridgeline/match.py, ridgeline/pipeline.py, ridgeline/schema.py, tests/test_match.py, tests/test_pipeline.py (worktree matching)"
