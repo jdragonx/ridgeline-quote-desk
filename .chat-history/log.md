@@ -71,3 +71,81 @@
 - user_prompt: "[from FDE orchestrator] Task EXTRACTION: implement ridgeline/ingest.py + ridgeline/extract.py extract(path)->ExtractedRFQ for all 6 RFQs in worktree worker/extraction; commit, don't push."
 - assistant_response_summary: "Added ingest.py (read_text via pdftotext, read_sheet, find_customer_id by domain/name) and extract.py (LLM structured output via OPENAI_MODEL for emails, regex table parse for PDF, header-mapped openpyxl parse for XLSX, PNG stub, extraction_failed fallback, CLI). Added OPENAI_MODEL/OPENAI_BASE_URL to .env.example. Ran all six."
 - files_affected: "ridgeline/ingest.py, ridgeline/extract.py, .env.example (in worktree extraction)"
+
+---
+- timestamp: "2026-12-04T01:20:00Z"
+- user_prompt: "[cross-session message from FDE worker 1] EXTRACTION done: worker/extraction fb7b7f2"
+- assistant_response_summary: "Merged worker/extraction (ingest.py, extract.py) into integration; ran run.py on all 6 RFQs and evaluation/evaluate.py (extraction 0.89, precision 0.875, recall 0.82; sweep suggests 0.65 vs configured 0.8). Committed outputs/ and evaluation/results.json; ran check_submission.py."
+- files_affected: "outputs/*.json, evaluation/results.json, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T01:30:00Z"
+- user_prompt: "how was the threshold picked? the 0.65 is because it makes everything pass? where does the score come from?"
+- assistant_response_summary: "Explained: evaluate.py sweeps 0.5-1.0 and picks max automation with auto-approved precision >= 0.98 (0.65); not 'everything passes' (~32% still reviewed). Scores are hand-set heuristics in match.py (part number 1.0; xref 0.95 minus note/stale/unit penalties; description 0.6 coverage+0.15 fuzzy+0.25 numeric, capped 0.85; discontinued cap 0.6). Caveat: 17 keyed lines, overfit risk; recommended keeping THRESHOLD 0.8."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T01:45:00Z"
+- user_prompt: "keep 0.8, let's analyse other issues that are remaining, we might have a 'working' system but very fragile"
+- assistant_response_summary: "Keeping THRESHOLD 0.8. Reviewed extract.py/ingest.py/match.py/pipeline and re-ran extraction 3x. Confirmed: xlsx header double-mapping (_map_header 'Item description'), non-deterministic o-ring '214' part_number (1/3 runs), rfq_06 line1 still BX, bare count defaulted to EA causing false unit_mismatch on RL159429 (BX product). Other risks: silent row drops in PDF regex/xlsx, no retry/timeout and broad except, stale_xref forces review on nearly all xref hits, no unit normalization/qty conversion, customer_id unused, 17-line eval set, data/ not in repo, endpoint default unverified. Proposed worker fix split; awaiting user go."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T01:50:00Z"
+- user_prompt: "how was the pipeline tested? is it running on a service ready to receive input and produce output, or was it tested running the scripts directly?"
+- assistant_response_summary: "Answered: batch scripts only (python run.py -> outputs/, evaluate.py, per-module manual runs, 3x extraction stability check, check_submission.py format check). No service/API/watcher, no pytest suite or tests on unseen RFQs. Suggested production framing for the recording and an optional single-file CLI path; asked whether to send fixes and tests to workers."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T02:05:00Z"
+- user_prompt: "ok we need to deliver a fastapi service that does this end to end, receives the input and delivers the output. Also let's fix the issues you identified while we build that, 1-5 and 7"
+- assistant_response_summary: "Built ridgeline/api.py (FastAPI: GET /health, POST /rfq multipart file, POST /rfq/text JSON; 415/413/422 validation; temp-file processing via pipeline.process_file) and tested live with uvicorn on pdf, text, bad ext, png stub. Item 7 done: INFO_FLAGS={stale_xref,optional} in schema.py, pipeline uses blocking-flags only (review dropped, e.g. rfq_02 4->2). run.py exits 1 on extraction_failed. Committed 913d407. Dispatched fixes via SendMessage: worker 1 items 1,2,3,4(extraction),5; worker 2 item 4 (unit normalization/mismatch only when unit stated) + numeric part_number robustness; worker 3 pytest suite for API/pipeline/matcher."
+- files_affected: "ridgeline/api.py, ridgeline/pipeline.py, ridgeline/schema.py, run.py, requirements.txt, outputs/*.json, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T12:00:00-05:00"
+- user_prompt: "(orchestrator message) Round 2 TESTS: reset worktree to integration, add pytest tests for API, pipeline needs_review rules, matcher; add pytest to requirements; commit; report."
+- assistant_response_summary: "Reset evalprod to integration 913d407; added tests/test_api.py (TestClient, _llm_lines monkeypatched), tests/test_pipeline.py (needs_review rules, INFO_FLAGS, stub/failed passthrough), tests/test_match.py (RL pn, xref, no_match, discontinued cap; data-derived, no answer_key). 21 passed. Installed pytest in venv."
+- files_affected: "tests/conftest.py, tests/test_api.py, tests/test_pipeline.py, tests/test_match.py, requirements.txt (in worktree evalprod), .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T00:40:00Z"
+- user_prompt: "[from FDE orchestrator] Round 2 MATCHING fixes: reset to integration; unit normalizer, null unit no flag; numeric-only part_number must fall through to description."
+- assistant_response_summary: "Reset worktree to integration 913d407. In match.py added UNIT_MAP/KNOWN_UNITS normalization in _finish (unit_mismatch only for non-null differing known catalog unit), _candidates drops tokens without letters, description text now includes part_number. Sanity-tested; ran run.py (reverted regenerated outputs); committed."
+- files_affected: "ridgeline/match.py (worktree matching)"
+
+---
+- timestamp: "2026-12-04T02:15:00Z"
+- user_prompt: "[cross-session message from FDE worker 3] TESTS done: worker/evalprod 90add8f, 21 passed"
+- assistant_response_summary: "Merged worker/evalprod (tests/ with pytest: API, pipeline review rules, matcher) into integration; re-ran pytest. Waiting on workers 1 and 2."
+- files_affected: "tests/*, requirements.txt, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T02:25:00Z"
+- user_prompt: "[cross-session message from FDE worker 2] MATCHING round 2 done"
+- assistant_response_summary: "Merged worker/matching round 2 (unit normalizer, unit_mismatch only when unit stated and catalog unit known, numeric-only tokens never hit xref/RL, description includes part_number) into integration; pytest re-run. Waiting on worker 1 extraction round 2."
+- files_affected: "ridgeline/match.py, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T02:30:00Z"
+- user_prompt: "let me see the diagram on the meantime"
+- assistant_response_summary: "Displayed README Production Mermaid flowchart (extract -> match -> confidence decision -> review queue/ERP pricing -> human approval -> corrections feedback). Listed fixes: remove llm from match chain, add FastAPI entry, extraction-failure path, photo stub vs vision, fill cost/latency after real run. Awaiting go to redraw."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T02:32:00Z"
+- user_prompt: "show it me again"
+- assistant_response_summary: "Re-displayed the README Production Mermaid diagram unchanged."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T02:35:00Z"
+- user_prompt: "where can I find the file of the diagram"
+- assistant_response_summary: "Answered: diagram only exists as a Mermaid block inside README.md (## Production); no separate image/.mmd file."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T02:40:00Z"
+- user_prompt: "should the mermaid diagram be rendered by a md reader? because it shows the same as just reading it directly right now"
+- assistant_response_summary: "Explained: Mermaid renders only in viewers with Mermaid support (GitHub/GitLab, mermaid.live, VS Code with extension); plain viewers/terminal show the code block. Suggested rendering via GitHub/mermaid.live or exporting docs/architecture.svg with the Mermaid CLI; asked user."
+- files_affected: "none"
