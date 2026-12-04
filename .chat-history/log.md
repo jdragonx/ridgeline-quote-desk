@@ -209,3 +209,27 @@
 - user_prompt: "[from FDE orchestrator] Round 3 MATCHING ACCURACY: unit inheritance (unit_inferred), IDF/abbreviation description matcher, xref description cross-check (description_disagrees), discontinued replacement note, tests, run pytest/run.py/evaluate once."
 - assistant_response_summary: "Reset worktree to integration. match.py: ABBREV/_prep tokenizer, IDF-weighted _by_description, _desc_disagrees xref cross-check (-0.2, flag description_disagrees), catalog_unit(), replacement note. pipeline.py: unit inference + _is_bare_count drops unit_unclear for bare counts. schema.py: unit_inferred in INFO_FLAGS. Added tests in tests/test_match.py and test_pipeline.py (32 pass). Evaluate: extraction 0.8421->0.8947, precision/recall unchanged; reverted regenerated outputs; committed."
 - files_affected: "ridgeline/match.py, ridgeline/pipeline.py, ridgeline/schema.py, tests/test_match.py, tests/test_pipeline.py (worktree matching)"
+
+---
+- timestamp: "2026-12-04T04:10:00Z"
+- user_prompt: "[worker 2 round 3 report] + user: let's make the mermaid diagram flow vertically instead of horizontally"
+- assistant_response_summary: "Merged worker/matching round 3 (unit_inferred from catalog, IDF/abbreviation description matcher, xref description_disagrees cross-check, replacement suggestion); pytest 32 pass; regenerated outputs: extraction 0.842->0.895, precision 0.875, recall 0.824, auto precision 1.0, review 52.6% unchanged. Changed README Mermaid from 'flowchart LR' to 'flowchart TD'. Committed on integration (not pushed)."
+- files_affected: "README.md, outputs/*.json, evaluation/results.json, ridgeline/match.py, ridgeline/pipeline.py, ridgeline/schema.py, tests/*, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T04:15:00Z"
+- user_prompt: "pdf and excel don't go through the model?"
+- assistant_response_summary: "Answered from extract.py: PDF = regex table parse, LLM fallback only if table not (fully) parsed; XLSX = deterministic header-mapped rows over all sheets, no LLM fallback (no header -> extraction_failed); only emails (.txt) always call the model; PNG stub. Matching never uses a model."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T04:25:00Z"
+- user_prompt: "all formats need a model fallback, otherwise we are in the same situation as the rpa bot that failed"
+- assistant_response_summary: "Agreed. Assigned FDE worker 1 (SendMessage): deterministic-first then LLM fallback for PDF and XLSX on triggers (no header, zero rows, unparsed rows, row-count mismatch), all sheets serialized for the LLM, llm_fallback info flag, needs_ocr for scanned PDFs, perturbed-variant robustness tests and mocked pytest coverage."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-04T00:00:00Z"
+- user_prompt: "[from FDE orchestrator] Round 3 EXTRACTION: LLM fallback for PDF/XLSX when deterministic parse fails, needs_ocr, llm_fallback flag, perturbed-variant checks, pytest tests."
+- assistant_response_summary: "extract.py: _fallback_reason/_resolve (deterministic first, LLM on no header/zero rows/unparsed multi-cell rows/fewer rows than detected/suspicious row; keep deterministic if LLM fails), xlsx all-sheet text dump, needs_ocr for scanned PDFs, empty workbook failure, extra header synonyms, 'same as above' not resolved. schema.INFO_FLAGS += llm_fallback. Added tests/test_extract_fallback.py (LLM monkeypatched). Variants tested in scratchpad."
+- files_affected: "ridgeline/extract.py, ridgeline/schema.py, tests/test_extract_fallback.py (worktree extraction)"

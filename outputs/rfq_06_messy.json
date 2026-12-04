@@ -14,7 +14,7 @@
       "flags": [
         "unit_unclear"
       ],
-      "note": "Unit unclear despite mention of usual boxes; description score 0.67, margin 0.13"
+      "note": "Unit unclear; requester usually gets boxes; description score 0.67, margin 0.13"
     },
     {
       "line": 2,
@@ -44,7 +44,7 @@
       "flags": [
         "no_match"
       ],
-      "note": "Prefers equivalent if available; no catalog description matched"
+      "note": "Requester accepts equivalent substitutes; no catalog description matched"
     },
     {
       "line": 4,
