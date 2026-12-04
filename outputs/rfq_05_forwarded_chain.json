@@ -4,19 +4,21 @@
   "lines": [
     {
       "line": 1,
-      "as_written": "5HP TEFC motor, 1800 rpm, 3 phase - qty 2",
+      "as_written": "3 HP TEFC motor, 1800 rpm, 3 phase - qty 2",
       "quantity": 2.0,
       "unit": "EA",
       "ridgeline_part_number": "RL131385",
       "match_method": "description",
-      "confidence": 0.68,
+      "confidence": 0.5,
       "needs_review": true,
-      "flags": [],
-      "note": "Quantity and motor power changed from 3HP to 5HP per Rick; description score 0.76, margin 0.18"
+      "flags": [
+        "ambiguous"
+      ],
+      "note": "Quantity and motor power changed per Rick's instruction from 3 HP to 5 HP.; description score 0.76, margin 0.00; runner-up RL110322"
     },
     {
       "line": 2,
-      "as_written": "2\" flange gaskets 150# - qty 40",
+      "as_written": "2\" flange gaskets 150# - qty 20",
       "quantity": 40.0,
       "unit": "EA",
       "ridgeline_part_number": "RL118373",
@@ -24,7 +26,7 @@
       "confidence": 0.61,
       "needs_review": true,
       "flags": [],
-      "note": "Quantity increased from 20 to 40 per Rick; description score 0.68, margin 0.25"
+      "note": "Quantity increased from 20 to 40 per Rick's instruction.; description score 0.68, margin 0.13"
     },
     {
       "line": 3,
@@ -39,7 +41,7 @@
         "ambiguous",
         "unit_mismatch"
       ],
-      "note": "Quantity unchanged per Rick; description score 0.61, margin 0.00; runner-up RL118726; RFQ unit CS vs catalog BX"
+      "note": "Quantity and unit unchanged as per Rick's confirmation.; description score 0.61, margin 0.00; runner-up RL118726; RFQ unit CS vs catalog BX"
     }
   ]
 }

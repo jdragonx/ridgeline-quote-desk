@@ -14,7 +14,7 @@
       "flags": [
         "no_match"
       ],
-      "note": "no catalog description matched"
+      "note": "Unit BX inferred from 'we usually get boxes'; no catalog description matched"
     },
     {
       "line": 2,
@@ -44,7 +44,7 @@
       "flags": [
         "no_match"
       ],
-      "note": "Preference for equivalent if available; no catalog description matched"
+      "note": "Preference for equivalent items noted; no catalog description matched"
     },
     {
       "line": 4,

@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 MatchMethod = Literal["ridgeline_part_number", "cross_reference", "description", "llm"]
 
 THRESHOLD = 0.8  # needs_review if confidence < THRESHOLD (tuned in evaluation)
+INFO_FLAGS = {"stale_xref", "optional"}  # informational: do not force review on their own
 
 
 class ExtractedLine(BaseModel):

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from .schema import THRESHOLD, ExtractedRFQ, OutputLine, OutputRFQ
+from .schema import INFO_FLAGS, THRESHOLD, ExtractedRFQ, OutputLine, OutputRFQ
 
 
 def build_output(rfq: ExtractedRFQ, threshold: float = THRESHOLD) -> OutputRFQ:
@@ -18,7 +18,7 @@ def build_output(rfq: ExtractedRFQ, threshold: float = THRESHOLD) -> OutputRFQ:
         flags = list(dict.fromkeys(l.flags + m.flags))
         note = "; ".join(x for x in (l.note, m.note) if x) or None
         review = (m.ridgeline_part_number is None or m.confidence < threshold
-                  or l.quantity is None or bool(flags))
+                  or l.quantity is None or bool(set(flags) - INFO_FLAGS))
         lines.append(OutputLine(line=l.line, as_written=l.as_written, quantity=l.quantity,
                                 unit=l.unit, ridgeline_part_number=m.ridgeline_part_number,
                                 match_method=m.match_method, confidence=round(m.confidence, 3),
@@ -37,3 +37,10 @@ def run_all(rfq_dir: str = "data/rfqs", out_dir: str = "outputs", threshold: flo
         (Path(out_dir) / f"{out.rfq_id}.json").write_text(out.model_dump_json(indent=2))
         n = sum(l.needs_review for l in out.lines)
         print(f"{out.rfq_id}: {len(out.lines)} lines, {n} need review")
+
+
+def process_file(path: str, threshold: float = THRESHOLD) -> OutputRFQ:
+    """Single RFQ file -> reviewable draft (used by run_all and the API)."""
+    from .extract import extract
+
+    return build_output(extract(path), threshold)
