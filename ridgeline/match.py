@@ -16,6 +16,9 @@ DISCONTINUED_CAP = 0.6
 RL_RE = re.compile(r"\bRL[-\s]?(\d{6})\b", re.I)
 TOKEN_RE = re.compile(r"[a-z0-9]+(?:[-/.][a-z0-9]+)*")
 STOP = {"a", "an", "and", "the", "of", "for", "with", "in", "x", "pcs", "pc", "ea", "each", "qty", "need", "please", "quote"}
+UNIT_MAP = {"EA": "EA", "EACH": "EA", "PC": "EA", "PCS": "EA", "BX": "BX", "BOX": "BX", "CS": "CS", "CASE": "CS",
+            "PK": "PK", "PKG": "PK", "PACK": "PK", "PR": "PR", "PAIR": "PR"}
+KNOWN_UNITS = set(UNIT_MAP.values())
 SYNONYMS = {"sealed": {"2rs", "rubber"}, "shielded": {"zz", "metal"}, "shield": {"zz", "metal"},
             "ss": {"stainless"}, "inch": {"in"}, "inches": {"in"}}
 
@@ -55,7 +58,7 @@ def _candidates(line: ExtractedLine) -> list[str]:
     if line.part_number:
         cands.append(line.part_number)
     cands += re.findall(r"[A-Za-z0-9][A-Za-z0-9\-_/]{3,}", line.as_written or "")
-    return cands
+    return [c for c in cands if re.search(r"[A-Za-z]", c)]  # bare numbers (sizes) are never PNs
 
 
 def _finish(m: Match, line: ExtractedLine, products: dict) -> Match:
@@ -67,7 +70,10 @@ def _finish(m: Match, line: ExtractedLine, products: dict) -> Match:
         rb = p.get("replaced_by")
         m.note = ((m.note + "; ") if m.note else "") + f"{p['status']}" + (f", replaced by {rb}" if rb else "")
         m.confidence = min(m.confidence, DISCONTINUED_CAP)
-    if line.unit and p["unit"] and line.unit.upper() != p["unit"].upper():
+    lu = line.unit.strip().upper() if line.unit else None
+    lu = UNIT_MAP.get(lu, lu)
+    cu = UNIT_MAP.get(p["unit"].strip().upper(), p["unit"].strip().upper()) if p["unit"] else None
+    if lu and cu and lu != cu and cu in KNOWN_UNITS:
         m.flags.append("unit_mismatch")
         m.note = ((m.note + "; ") if m.note else "") + f"RFQ unit {line.unit.upper()} vs catalog {p['unit']}"
         m.confidence = max(0.0, m.confidence - 0.15)
@@ -130,7 +136,7 @@ def _by_xref(line, products, xref):
 
 
 def _by_description(line, index):
-    text = (line.description or "") + " " + (line.as_written or "")
+    text = " ".join(x for x in (line.description, line.as_written, line.part_number) if x)
     q = set()
     for t in _tokens(text):
         q.add(t)
