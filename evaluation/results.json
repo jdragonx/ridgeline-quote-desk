@@ -1,14 +1,14 @@
 {
   "threshold": 0.8,
-  "extraction_accuracy": 0.8947,
+  "extraction_accuracy": 0.8421,
   "match_precision": 0.875,
   "match_recall": 0.8235,
   "additional_metrics": {
     "auto_approved_precision": 1.0,
-    "auto_approved_recall": 0.2353,
-    "pct_sent_to_review": 0.7895,
+    "auto_approved_recall": 0.5294,
+    "pct_sent_to_review": 0.5263,
     "quantity_accuracy": 1.0,
-    "unit_accuracy": 0.8947,
+    "unit_accuracy": 0.8421,
     "lines_missing_from_output": 0,
     "flag_recall": 1.0,
     "needs_review_recall_on_flagged": 1.0,
@@ -26,40 +26,40 @@
     },
     "per_rfq": {
       "rfq_01_email": {
-        "extraction_accuracy": 0.8,
+        "extraction_accuracy": 0.6,
         "match_precision": 0.8,
         "match_recall": 1.0,
         "auto_precision": 1.0,
-        "auto_recall": 0.0,
-        "automation_rate": 0.0,
-        "pct_sent_to_review": 1.0,
+        "auto_recall": 0.25,
+        "automation_rate": 0.2,
+        "pct_sent_to_review": 0.8,
         "n_lines": 5,
         "n_returned": 5,
-        "n_auto": 0
+        "n_auto": 1
       },
       "rfq_02_clearwater": {
         "extraction_accuracy": 1.0,
         "match_precision": 0.8,
         "match_recall": 0.6667,
         "auto_precision": 1.0,
-        "auto_recall": 0.3333,
-        "automation_rate": 0.3333,
-        "pct_sent_to_review": 0.6667,
+        "auto_recall": 0.6667,
+        "automation_rate": 0.6667,
+        "pct_sent_to_review": 0.3333,
         "n_lines": 6,
         "n_returned": 5,
-        "n_auto": 2
+        "n_auto": 4
       },
       "rfq_03_tricounty": {
         "extraction_accuracy": 0.875,
         "match_precision": 1.0,
         "match_recall": 0.8571,
         "auto_precision": 1.0,
-        "auto_recall": 0.2857,
-        "automation_rate": 0.25,
-        "pct_sent_to_review": 0.75,
+        "auto_recall": 0.5714,
+        "automation_rate": 0.5,
+        "pct_sent_to_review": 0.5,
         "n_lines": 8,
         "n_returned": 6,
-        "n_auto": 2
+        "n_auto": 4
       }
     },
     "per_match_method": {
@@ -136,23 +136,23 @@
       {
         "threshold": 0.9,
         "auto_precision": 1.0,
+        "auto_recall": 0.3529,
+        "automation_rate": 0.3158,
+        "pct_sent_to_review": 0.6842
+      },
+      {
+        "threshold": 0.95,
+        "auto_precision": 1.0,
         "auto_recall": 0.2941,
         "automation_rate": 0.2632,
         "pct_sent_to_review": 0.7368
       },
       {
-        "threshold": 0.95,
-        "auto_precision": 1.0,
-        "auto_recall": 0.2353,
-        "automation_rate": 0.2105,
-        "pct_sent_to_review": 0.7895
-      },
-      {
         "threshold": 1.0,
         "auto_precision": 1.0,
-        "auto_recall": 0.0,
-        "automation_rate": 0.0,
-        "pct_sent_to_review": 1.0
+        "auto_recall": 0.0588,
+        "automation_rate": 0.0526,
+        "pct_sent_to_review": 0.9474
       }
     ],
     "suggested_threshold": 0.65

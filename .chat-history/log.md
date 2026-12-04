@@ -149,3 +149,15 @@
 - user_prompt: "should the mermaid diagram be rendered by a md reader? because it shows the same as just reading it directly right now"
 - assistant_response_summary: "Explained: Mermaid renders only in viewers with Mermaid support (GitHub/GitLab, mermaid.live, VS Code with extension); plain viewers/terminal show the code block. Suggested rendering via GitHub/mermaid.live or exporting docs/architecture.svg with the Mermaid CLI; asked user."
 - files_affected: "none"
+
+---
+- timestamp: "2026-12-04T02:50:00Z"
+- user_prompt: "ok let's commit and push so I can see it rendered on github"
+- assistant_response_summary: "Committed log, ran check_submission (secrets PASS; README FAIL for empty How to Run/Approach, expected), fast-forwarded main to integration and pushed main to origin (jdragonx/ridgeline-quote-desk) over the personal SSH key. Returned to integration."
+- files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T00:00:00Z"
+- user_prompt: "[from FDE orchestrator] Round 2 EXTRACTION fixes: unparsed_row flags, all sheets, single-field header mapping, LLM timeout/retries, no assumed units, rfq_06 stability."
+- assistant_response_summary: "Reset worktree to integration. ingest.read_sheets (all sheets). extract.py: PDF region parse with unparsed_row + LLM fallback when rows < numbered lines; XLSX per-sheet with unparsed_row; _map_header longest-pattern single mapping; OpenAI timeout=30/max_retries=2; _postcheck demotes unstated/hinted units (unit_unclear), bare 1-4 digit size numbers and whitespace part numbers. 5-6 runs of each email stable. run.py ok."
+- files_affected: "ridgeline/extract.py, ridgeline/ingest.py (worktree extraction)"

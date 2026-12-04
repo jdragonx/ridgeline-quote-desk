@@ -6,15 +6,16 @@
       "line": 1,
       "as_written": "bolts 3/8 x 1 1/2 gr5 - 300 (we usually get boxes)",
       "quantity": 300.0,
-      "unit": "BX",
+      "unit": null,
       "ridgeline_part_number": null,
       "match_method": null,
       "confidence": 0.0,
       "needs_review": true,
       "flags": [
+        "unit_unclear",
         "no_match"
       ],
-      "note": "Unit BX inferred from 'we usually get boxes'; no catalog description matched"
+      "note": "Unit unclear despite mention of boxes; quantity 300 as stated.; no catalog description matched"
     },
     {
       "line": 2,
@@ -36,7 +37,7 @@
       "line": 3,
       "as_written": "NF-778812 x 4 (whatever you have thats equivalent)",
       "quantity": 4.0,
-      "unit": "EA",
+      "unit": null,
       "ridgeline_part_number": null,
       "match_method": null,
       "confidence": 0.0,
@@ -44,13 +45,13 @@
       "flags": [
         "no_match"
       ],
-      "note": "Preference for equivalent items noted; no catalog description matched"
+      "note": "Prefers equivalent if available.; no catalog description matched"
     },
     {
       "line": 4,
       "as_written": "6205 bearings sealed qty 24",
       "quantity": 24.0,
-      "unit": "EA",
+      "unit": null,
       "ridgeline_part_number": "RL104165",
       "match_method": "description",
       "confidence": 0.76,
@@ -62,7 +63,7 @@
       "line": 5,
       "as_written": "forklift tires 18x7-8 x4",
       "quantity": 4.0,
-      "unit": "EA",
+      "unit": null,
       "ridgeline_part_number": null,
       "match_method": null,
       "confidence": 0.0,
@@ -81,9 +82,7 @@
       "match_method": "description",
       "confidence": 0.84,
       "needs_review": true,
-      "flags": [
-        "unit_unclear"
-      ],
+      "flags": [],
       "note": "description score 0.93, margin 0.51"
     }
   ]
