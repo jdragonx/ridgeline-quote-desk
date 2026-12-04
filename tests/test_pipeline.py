@@ -62,3 +62,37 @@ def test_stub_and_failed_pass_through(monkeypatch, flag):
 def test_extractor_flags_merge_with_match_flags(monkeypatch):
     out = run(monkeypatch, L(flags=["optional"]), M(flags=["stale_xref"]))
     assert set(out.flags) == {"optional", "stale_xref"} and out.needs_review is False
+
+
+def _real_pn():
+    from ridgeline.match import _load
+    return next(iter(_load()[0]))
+
+
+def _unit_run(monkeypatch, line_kw, pn=None):
+    pn = pn or _real_pn()
+    kw = dict(as_written="x", quantity=1, unit=None); kw.update(line_kw)
+    return run(monkeypatch, ExtractedLine(line=1, **kw), M(pn=pn, conf=0.95)), pn
+
+
+def test_unit_inferred_from_catalog(monkeypatch):
+    from ridgeline.match import catalog_unit
+    out, pn = _unit_run(monkeypatch, dict(unit=None, quantity=3))
+    assert out.unit == catalog_unit(pn) and "unit_inferred" in out.flags and out.needs_review is False
+
+
+def test_unit_not_inferred_when_unclear_or_no_quantity(monkeypatch):
+    out, _ = _unit_run(monkeypatch, dict(unit=None, quantity=3, flags=["unit_unclear"], as_written="we usually get boxes"))
+    assert out.unit is None and "unit_inferred" not in out.flags and out.needs_review is True
+    out, _ = _unit_run(monkeypatch, dict(unit=None, quantity=None))
+    assert out.unit is None and "unit_inferred" not in out.flags
+
+
+def test_bare_count_unit_unclear_dropped_and_inferred(monkeypatch):
+    out, _ = _unit_run(monkeypatch, dict(unit=None, quantity=3, flags=["unit_unclear"], as_written="ABC-123 x 3"))
+    assert out.unit is not None and "unit_unclear" not in out.flags and "unit_inferred" in out.flags
+
+
+def test_stated_unit_kept(monkeypatch):
+    out, _ = _unit_run(monkeypatch, dict(unit="CS", quantity=3))
+    assert out.unit == "CS" and "unit_inferred" not in out.flags

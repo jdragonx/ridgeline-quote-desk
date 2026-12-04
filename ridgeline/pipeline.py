@@ -1,8 +1,19 @@
 """Orchestration: extract -> match -> needs_review -> outputs/<rfq_id>.json."""
 import json
+import re
 from pathlib import Path
 
 from .schema import INFO_FLAGS, THRESHOLD, ExtractedRFQ, OutputLine, OutputRFQ
+
+
+_BARE_COUNT = re.compile(r"(?:^|\s)(?:x|×|qty:?)\s*\d+(?:\.\d+)?\s*$|^\s*\d+\s*(?:x|×)\s", re.I)
+
+
+def _is_bare_count(text: str) -> bool:
+    """'x 3' / 'qty 24' / '3 x PN' style: a count with no unit word."""
+    if re.search(r"box|case|pack|pkg|pair|each|pcs?\b|dozen|roll|pail|bag|carton|usual", text or "", re.I):
+        return False
+    return bool(_BARE_COUNT.search(text or ""))
 
 
 def build_output(rfq: ExtractedRFQ, threshold: float = THRESHOLD) -> OutputRFQ:
@@ -17,10 +28,20 @@ def build_output(rfq: ExtractedRFQ, threshold: float = THRESHOLD) -> OutputRFQ:
         m = match(l, rfq.customer_id)
         flags = list(dict.fromkeys(l.flags + m.flags))
         note = "; ".join(x for x in (l.note, m.note) if x) or None
+        unit = l.unit
+        if unit is None and m.ridgeline_part_number and l.quantity is not None:
+            if "unit_unclear" in flags and _is_bare_count(l.as_written):
+                flags.remove("unit_unclear")
+            if "unit_unclear" not in flags and "vague_quantity" not in flags:
+                from .match import catalog_unit
+                cu = catalog_unit(m.ridgeline_part_number)
+                if cu:
+                    unit = cu
+                    flags.append("unit_inferred")
         review = (m.ridgeline_part_number is None or m.confidence < threshold
                   or l.quantity is None or bool(set(flags) - INFO_FLAGS))
         lines.append(OutputLine(line=l.line, as_written=l.as_written, quantity=l.quantity,
-                                unit=l.unit, ridgeline_part_number=m.ridgeline_part_number,
+                                unit=unit, ridgeline_part_number=m.ridgeline_part_number,
                                 match_method=m.match_method, confidence=round(m.confidence, 3),
                                 needs_review=review, flags=flags, note=note))
     return OutputRFQ(rfq_id=rfq.rfq_id, customer_id=rfq.customer_id, lines=lines)
