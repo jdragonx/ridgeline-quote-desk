@@ -1,0 +1,45 @@
+{
+  "rfq_id": "rfq_05_forwarded_chain",
+  "customer_id": "C1009",
+  "lines": [
+    {
+      "line": 1,
+      "as_written": "5HP TEFC motor, 1800 rpm, 3 phase - qty 2",
+      "quantity": 2.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL131385",
+      "match_method": "description",
+      "confidence": 0.68,
+      "needs_review": true,
+      "flags": [],
+      "note": "Quantity and motor power changed from 3HP to 5HP per Rick; description score 0.76, margin 0.18"
+    },
+    {
+      "line": 2,
+      "as_written": "2\" flange gaskets 150# - qty 40",
+      "quantity": 40.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL118373",
+      "match_method": "description",
+      "confidence": 0.61,
+      "needs_review": true,
+      "flags": [],
+      "note": "Quantity increased from 20 to 40 per Rick; description score 0.68, margin 0.25"
+    },
+    {
+      "line": 3,
+      "as_written": "food grade grease cartridges - 3 cases",
+      "quantity": 3.0,
+      "unit": "CS",
+      "ridgeline_part_number": "RL184259",
+      "match_method": "description",
+      "confidence": 0.35,
+      "needs_review": true,
+      "flags": [
+        "ambiguous",
+        "unit_mismatch"
+      ],
+      "note": "Quantity unchanged per Rick; description score 0.61, margin 0.00; runner-up RL118726; RFQ unit CS vs catalog BX"
+    }
+  ]
+}

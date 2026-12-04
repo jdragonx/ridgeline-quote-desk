@@ -1,0 +1,160 @@
+{
+  "threshold": 0.8,
+  "extraction_accuracy": 0.8947,
+  "match_precision": 0.875,
+  "match_recall": 0.8235,
+  "additional_metrics": {
+    "auto_approved_precision": 1.0,
+    "auto_approved_recall": 0.2353,
+    "pct_sent_to_review": 0.7895,
+    "quantity_accuracy": 1.0,
+    "unit_accuracy": 0.8947,
+    "lines_missing_from_output": 0,
+    "flag_recall": 1.0,
+    "needs_review_recall_on_flagged": 1.0,
+    "wrong_but_auto_approved": [],
+    "metrics_at_configured_threshold": {
+      "match_precision": 0.875,
+      "match_recall": 0.8235,
+      "auto_precision": 1.0,
+      "auto_recall": 0.5294,
+      "automation_rate": 0.4737,
+      "pct_sent_to_review": 0.5263,
+      "n_lines": 19,
+      "n_returned": 16,
+      "n_auto": 9
+    },
+    "per_rfq": {
+      "rfq_01_email": {
+        "extraction_accuracy": 0.8,
+        "match_precision": 0.8,
+        "match_recall": 1.0,
+        "auto_precision": 1.0,
+        "auto_recall": 0.0,
+        "automation_rate": 0.0,
+        "pct_sent_to_review": 1.0,
+        "n_lines": 5,
+        "n_returned": 5,
+        "n_auto": 0
+      },
+      "rfq_02_clearwater": {
+        "extraction_accuracy": 1.0,
+        "match_precision": 0.8,
+        "match_recall": 0.6667,
+        "auto_precision": 1.0,
+        "auto_recall": 0.3333,
+        "automation_rate": 0.3333,
+        "pct_sent_to_review": 0.6667,
+        "n_lines": 6,
+        "n_returned": 5,
+        "n_auto": 2
+      },
+      "rfq_03_tricounty": {
+        "extraction_accuracy": 0.875,
+        "match_precision": 1.0,
+        "match_recall": 0.8571,
+        "auto_precision": 1.0,
+        "auto_recall": 0.2857,
+        "automation_rate": 0.25,
+        "pct_sent_to_review": 0.75,
+        "n_lines": 8,
+        "n_returned": 6,
+        "n_auto": 2
+      }
+    },
+    "per_match_method": {
+      "description": {
+        "n": 4,
+        "precision": 0.75
+      },
+      "ridgeline_part_number": {
+        "n": 1,
+        "precision": 1.0
+      },
+      "cross_reference": {
+        "n": 11,
+        "precision": 0.9091
+      }
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.5,
+        "auto_precision": 0.875,
+        "auto_recall": 0.8235,
+        "automation_rate": 0.8421,
+        "pct_sent_to_review": 0.1579
+      },
+      {
+        "threshold": 0.55,
+        "auto_precision": 0.9286,
+        "auto_recall": 0.7647,
+        "automation_rate": 0.7368,
+        "pct_sent_to_review": 0.2632
+      },
+      {
+        "threshold": 0.6,
+        "auto_precision": 0.9286,
+        "auto_recall": 0.7647,
+        "automation_rate": 0.7368,
+        "pct_sent_to_review": 0.2632
+      },
+      {
+        "threshold": 0.65,
+        "auto_precision": 1.0,
+        "auto_recall": 0.7647,
+        "automation_rate": 0.6842,
+        "pct_sent_to_review": 0.3158
+      },
+      {
+        "threshold": 0.7,
+        "auto_precision": 1.0,
+        "auto_recall": 0.7059,
+        "automation_rate": 0.6316,
+        "pct_sent_to_review": 0.3684
+      },
+      {
+        "threshold": 0.75,
+        "auto_precision": 1.0,
+        "auto_recall": 0.6471,
+        "automation_rate": 0.5789,
+        "pct_sent_to_review": 0.4211
+      },
+      {
+        "threshold": 0.8,
+        "auto_precision": 1.0,
+        "auto_recall": 0.5294,
+        "automation_rate": 0.4737,
+        "pct_sent_to_review": 0.5263
+      },
+      {
+        "threshold": 0.85,
+        "auto_precision": 1.0,
+        "auto_recall": 0.5294,
+        "automation_rate": 0.4737,
+        "pct_sent_to_review": 0.5263
+      },
+      {
+        "threshold": 0.9,
+        "auto_precision": 1.0,
+        "auto_recall": 0.2941,
+        "automation_rate": 0.2632,
+        "pct_sent_to_review": 0.7368
+      },
+      {
+        "threshold": 0.95,
+        "auto_precision": 1.0,
+        "auto_recall": 0.2353,
+        "automation_rate": 0.2105,
+        "pct_sent_to_review": 0.7895
+      },
+      {
+        "threshold": 1.0,
+        "auto_precision": 1.0,
+        "auto_recall": 0.0,
+        "automation_rate": 0.0,
+        "pct_sent_to_review": 1.0
+      }
+    ],
+    "suggested_threshold": 0.65
+  }
+}
