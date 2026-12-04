@@ -257,3 +257,15 @@
 - user_prompt: "push it"
 - assistant_response_summary: "Committed log, ran check_submission (0 FAIL, secrets PASS), fast-forwarded main to integration and pushed main to origin."
 - files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-12-04T05:20:00Z"
+- user_prompt: "make sure we have all the deliverables"
+- assistant_response_summary: "Verified deliverables: README (5 exact headings, repo link, no placeholders), .env.example, .chat-history/log.md, outputs/ (6 files), evaluation/results.json (threshold 0.8); check_submission 0 FAIL (1 WARN: integration has no upstream; main==integration==origin/main 3eac1af); zip built (320 KB) contains no .env/data/answer_key."
+- files_affected: "none (ridgeline-quote-desk.zip regenerated, gitignored)"
+
+---
+- timestamp: "2026-12-04T05:30:00Z"
+- user_prompt: "I am still recording, we are at 47 minutes. Let's run the steps on the how to submit section"
+- assistant_response_summary: "Ran submission steps: committed log, fast-forwarded main, pushed final commit to origin/main, switched to main and ran check_submission.py from repo root to produce ridgeline-quote-desk.zip."
+- files_affected: ".chat-history/log.md, ridgeline-quote-desk.zip"
